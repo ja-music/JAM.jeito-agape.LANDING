@@ -12,3 +12,6 @@ Thumbs.db
 .cache/
 
 # Build local de preview (se usar `python3 -m http.server`, nada a ignorar)
+
+# impeccable: cache local do hook (a config.json vai para o repo)
+.impeccable/hook.cache.json
