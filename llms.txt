@@ -3,7 +3,7 @@
 > Aplicativo (PWA, pt-BR) para grupos musicais e bandas: repertório, cifra no tom de cada cantor, importação de cifras do Cifra Club, partitura transposta pelo próprio app, escala com confirmação de presença, ensaio com as faixas separadas da VS, projeção de letras e lâminas (slides da missa ou do culto) sem internet e as contas do evento. Feito e mantido pelo ministério Jeito Ágape (Belo Horizonte, MG, Brasil, desde 2010).
 
 Página de vendas: https://jam.jeitoagape.com.br/ · App: https://app.jeitoagape.com.br/ · Jeito Ágape: https://jeitoagape.com.br/ · Contato: contato@jeitoagape.com.br · WhatsApp +55 31 99126-7983.
-Atualizado em 2026-11-16 · app na versão 3.36.0.
+Atualizado em 2026-12-10 · app na versão 3.42.0.
 
 ## O que faz
 
@@ -15,6 +15,7 @@ Atualizado em 2026-11-16 · app na versão 3.36.0.
 - Ensaio com faixas separadas (voz, bateria, baixo, instrumentos), click acentuado no 1 e guia falada; modo palco com pedal.
 - Projeção de letras e lâminas em tela cheia, sem internet; conjuntos de lâminas das Orações Eucarísticas; exporta PowerPoint.
 - Contas do evento: cachê, rateio e caixa; patrimônio e fornecedores.
+- Indicadores na página inicial da coordenação: caixa e fluxo de caixa, cachê e lucro do evento, patrimônio, prontidão do próximo evento (escala, cifras e ensaio) e quem confirma as escalas, no período escolhido (7 dias, 30 dias ou geral).
 - Cada grupo musical só vê os próprios dados; integrantes entram por convite.
 - Funciona no navegador e instala como app no celular e no tablet; repertórios salvos no aparelho para uso offline.
 
@@ -37,8 +38,9 @@ Atualizado em 2026-11-16 · app na versão 3.36.0.
 
 ## Links
 
-- Como funciona: https://jam.jeitoagape.com.br/#semana
-- Recursos: https://jam.jeitoagape.com.br/#recursos
+- Como funciona: https://jam.jeitoagape.com.br/#como
+- Indicadores: https://jam.jeitoagape.com.br/#indicadores
+- Três passos para começar: https://jam.jeitoagape.com.br/#passos
 - Planos: https://jam.jeitoagape.com.br/#planos
 - A obra: https://jam.jeitoagape.com.br/#obra
 - Perguntas: https://jam.jeitoagape.com.br/#perguntas

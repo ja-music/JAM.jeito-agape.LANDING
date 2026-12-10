@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-10T03:05:00.710Z",
+        "reason": "owner: docs/design/landing-clara-2026-12/PROMPT.md (layout aprovado 09/12) aceita o itálico serifado em 'ocasião' como exceção conhecida"
+      }
+    ]
+  }
+}
