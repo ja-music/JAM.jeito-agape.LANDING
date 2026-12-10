@@ -206,14 +206,17 @@
   ]
 }
 </script>
-<!-- ====== Medição: GA4 (propriedade do produto) e Microsoft Clarity. IDs vazios = nada carrega. ====== -->
+<!-- ====== Medição: GA4 (propriedade do produto) e Microsoft Clarity. IDs vazios = nada carrega.
+       O Google tag desta propriedade dispara ao carregar e ignora o 'set' e o 'config' da página (12/2026):
+       landing_versao vai dentro de cada evento, pelo medir() do fim da página (docs/medicao.md). ====== -->
   <script>
-  window.JAM_ANALYTICS = { ga4: 'G-NLW4TTCM7G', clarity: '' };
+  window.JAM_ANALYTICS = { ga4: 'G-NLW4TTCM7G', clarity: '', versao: 'clara-2026-12' };
   (function(c){
     if (c.ga4) {
       var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.ga4; document.head.appendChild(s);
       window.dataLayer = window.dataLayer || []; window.gtag = function(){ window.dataLayer.push(arguments); };
       window.gtag('js', new Date());
+      window.gtag('set', { landing_versao: c.versao });
       window.gtag('config', c.ga4, { allow_google_signals: false, allow_ad_personalization_signals: false });
     }
     if (c.clarity) {
@@ -618,17 +621,17 @@ Escrita em A, tocada em B
 <h2 id="h-perguntas" style="font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.15; text-align: center">Perguntas <span class="sol">frequentes</span>.</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 0 48px">
 <div style="flex: 1 1 440px; min-width: 0">
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Como funcionam os 7 dias grátis?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Você chama a gente no WhatsApp com o plano, o nome do grupo e o seu e-mail, e a gente libera o grupo. O link para criar a senha chega no seu e-mail, e você usa tudo por 7 dias, sem cartão.</p></details>
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Preciso de cartão de crédito para testar?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Não. Por enquanto o teste começa pelo WhatsApp e não pede cartão. No fim dos 7 dias, a gente combina com você como continuar. No anual você paga 10 meses e usa 12.</p></details>
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Quem eu convido paga?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Não. O preço é do grupo: convidar a equipe não muda a conta até o limite do plano: 10 fixos e 10 subs na Banda, 50 pessoas no Igreja / Grupo musical. Quem é desativado libera a vaga. Se o grupo crescer, você troca de plano ou negocia com a gente.</p></details>
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">E se eu parar de pagar?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Nada é apagado. A gente conversa com você e, se a assinatura não voltar, a conta fica só para leitura: o repertório continua abrindo, e tudo volta quando você retomar.</p></details>
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Serve para grupo musical católico, evangélico e banda?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Sim. O app organiza repertório, escala, ensaio e telão de qualquer grupo que toca junto, na igreja ou em eventos.</p></details>
+<details data-pergunta="sete-dias" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Como funcionam os 7 dias grátis?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Você chama a gente no WhatsApp com o plano, o nome do grupo e o seu e-mail, e a gente libera o grupo. O link para criar a senha chega no seu e-mail, e você usa tudo por 7 dias, sem cartão.</p></details>
+<details data-pergunta="cartao" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Preciso de cartão de crédito para testar?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Não. Por enquanto o teste começa pelo WhatsApp e não pede cartão. No fim dos 7 dias, a gente combina com você como continuar. No anual você paga 10 meses e usa 12.</p></details>
+<details data-pergunta="convidado" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Quem eu convido paga?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Não. O preço é do grupo: convidar a equipe não muda a conta até o limite do plano: 10 fixos e 10 subs na Banda, 50 pessoas no Igreja / Grupo musical. Quem é desativado libera a vaga. Se o grupo crescer, você troca de plano ou negocia com a gente.</p></details>
+<details data-pergunta="parar-de-pagar" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">E se eu parar de pagar?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Nada é apagado. A gente conversa com você e, se a assinatura não voltar, a conta fica só para leitura: o repertório continua abrindo, e tudo volta quando você retomar.</p></details>
+<details data-pergunta="catolico-evangelico" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Serve para grupo musical católico, evangélico e banda?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Sim. O app organiza repertório, escala, ensaio e telão de qualquer grupo que toca junto, na igreja ou em eventos.</p></details>
 </div>
 <div style="flex: 1 1 440px; min-width: 0">
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Preciso cadastrar as músicas uma por uma, à mão?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Não. Cole o link do Cifra Club, ou busque a música pelo nome, e o JA Manager traz o título, o artista, o tom, o capotraste, a cifra e a letra. Partituras do MuseScore e PDFs também entram por importação.</p></details>
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Funciona sem internet?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">O repertório salvo no aparelho abre sem internet, com cifras e partituras, e a Projeção funciona offline.</p></details>
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Meus dados ficam separados dos outros grupos?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Sim. Cada grupo musical só vê os próprios dados, e senha nunca vai por e-mail. Os dados ficam em servidores no Brasil, com cópia de segurança semanal, e você pode pedir a exclusão a qualquer momento pelo e-mail contato@jeitoagape.com.br.</p></details>
-<details style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Quem faz o JA Manager?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">O Ministério Jeito Ágape, de Belo Horizonte. O grupo usa o app em cada evento, e o que entra com as assinaturas financia a missão.</p></details>
+<details data-pergunta="cadastrar-musicas" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Preciso cadastrar as músicas uma por uma, à mão?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Não. Cole o link do Cifra Club, ou busque a música pelo nome, e o JA Manager traz o título, o artista, o tom, o capotraste, a cifra e a letra. Partituras do MuseScore e PDFs também entram por importação.</p></details>
+<details data-pergunta="sem-internet" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Funciona sem internet?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">O repertório salvo no aparelho abre sem internet, com cifras e partituras, e a Projeção funciona offline.</p></details>
+<details data-pergunta="dados-separados" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Meus dados ficam separados dos outros grupos?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">Sim. Cada grupo musical só vê os próprios dados, e senha nunca vai por e-mail. Os dados ficam em servidores no Brasil, com cópia de segurança semanal, e você pode pedir a exclusão a qualquer momento pelo e-mail contato@jeitoagape.com.br.</p></details>
+<details data-pergunta="quem-faz" style="border-bottom: 1px solid #EEE8EC"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-weight: 600; color: #1E1726">Quem faz o JA Manager?<span class="mais" aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #FDECEF; display: grid; place-items: center; transition: transform .2s"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg></span></summary><p class="just" style="padding-bottom: 20px; font-size: 15px">O Ministério Jeito Ágape, de Belo Horizonte. O grupo usa o app em cada evento, e o que entra com as assinaturas financia a missão.</p></details>
 </div>
 </div>
 </section>
@@ -670,14 +673,19 @@ Escrita em A, tocada em B
 <script>
 (function () {
   'use strict';
+  var VERSAO = (window.JAM_ANALYTICS || {}).versao;
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* medição: todo evento vai ao gtag e ao dataLayer */
+  /* medição: todo evento vai ao gtag e ao dataLayer, com landing_versao no próprio evento (o Google tag
+     ignora o 'set' do <head>). No local, debug_mode leva o evento ao DebugView do GA4. */
   function medir(nome, params) {
-    params = params || {};
+    params = Object.assign({ landing_versao: VERSAO }, LOCAL ? { debug_mode: true } : {}, params);
     if (typeof window.gtag === 'function') window.gtag('event', nome, params);
     (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: nome }, params));
   }
+  var medidos = {};
+  function umaVez(chave, f) { if (medidos[chave]) return; medidos[chave] = true; f(); }
 
   /* clique no WhatsApp -> whatsapp_click; clique que leva ao cadastro no Tower -> signup_click.
      O destino é lido na hora do clique: o seletor mensal/anual troca o dos planos. */
@@ -690,14 +698,39 @@ Escrita em A, tocada em B
     medir(clique[1], { cta_location: a.getAttribute('data-cta') || 'outro', plano: a.getAttribute('data-plano') || '(sem plano)', link_url: a.href, transport_type: 'beacon' });
   });
 
-  /* funil: viu os planos (uma vez por visita) */
-  var planos = document.getElementById('planos');
-  if (planos && 'IntersectionObserver' in window) {
-    var olhou = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { olhou.disconnect(); medir('ver_planos'); } });
-    }, { threshold: 0.35 });
-    olhou.observe(planos);
+  /* até onde leram: ver_secao uma vez por seção, ver_planos uma vez por página. A parte vista conta contra a
+     altura da seção ou a da tela, a menor: no celular #como e #planos são mais altos que 2,5 telas e
+     nunca teriam 40% da área à vista ao mesmo tempo. */
+  var SECOES = ['como', 'indicadores', 'passos', 'planos', 'obra', 'perguntas', 'final'];
+  var LIMIAR_SECAO = 0.4;
+  var LIMIAR_PLANOS = 0.35;
+  function parteVista(e) {
+    var tela = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+    var base = Math.min(e.boundingClientRect.height, tela);
+    return base > 0 ? e.intersectionRect.height / base : 0;
   }
+  if ('IntersectionObserver' in window) {
+    var degraus = [];
+    for (var i = 0; i <= 20; i++) degraus.push(i / 20);
+    var leitura = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var secao = e.target.id;
+        var vista = parteVista(e);
+        if (secao === 'planos' && vista >= LIMIAR_PLANOS) umaVez('ver_planos', function () { medir('ver_planos'); });
+        if (vista >= LIMIAR_SECAO) umaVez('secao:' + secao, function () { medir('ver_secao', { secao: secao }); });
+      });
+    }, { threshold: degraus });
+    SECOES.forEach(function (id) { var el = document.getElementById(id); if (el) leitura.observe(el); });
+  }
+
+  /* objeções: abrir_pergunta uma vez por pergunta por página */
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (!d.open || !d.hasAttribute('data-pergunta')) return;
+    var pergunta = d.getAttribute('data-pergunta');
+    umaVez('pergunta:' + pergunta, function () { medir('abrir_pergunta', { pergunta: pergunta }); });
+  }, true);
 
   /* seletor mensal/anual dos planos */
   var SOMBRA_PILULA = '0 6px 16px rgba(30,23,38,.10)';
