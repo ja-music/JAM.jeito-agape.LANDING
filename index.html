@@ -233,6 +233,7 @@
 <style>
 :root{--tinta:#1E1726;--texto:#5A5462;--apoio:#6E6878;--rosa:#E11D48;--rosa-hover:#BE123C;--rosa-forte:#9F1239;--amarelo:#FFD166;--rosa-claro:#FDECEF;--lilas:#F4F1FF;--borda:#EEE8EC;--borda-lilas:#E4DDEB;--vinho:#6D4458}
 [hidden]{display:none!important}
+.preencher{background:var(--amarelo);color:var(--tinta);border-radius:4px;padding:0 4px;font-weight:600}
 html{scroll-behavior:smooth;scrollbar-color:#D9D1D6 transparent}
 body{margin:0;background:#fff}
 img{max-width:100%;height:auto}
@@ -666,7 +667,11 @@ Escrita em A, tocada em B
 <nav aria-label="Contato" style="display: flex; flex-direction: column; gap: 2px"><strong style="color: #1E1726; padding-bottom: 8px">Contato</strong><a href="mailto:contato@jeitoagape.com.br" class="rodape-link">contato@jeitoagape.com.br</a><a href="https://wa.me/5531991267983?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20JA%20Manager.%20Cheguei%20pelo%20rodap%C3%A9%20do%20site." target="_blank" rel="noopener" data-cta="rodape" class="rodape-link">WhatsApp</a></nav>
 </div>
 </div>
-<p style="font-size: 13px; color: #6E6878; text-align: center; border-top: 1px solid #EEE8EC; padding-top: 24px">Página atualizada em <time datetime="2026-12-10">10/12/2026</time> · Medimos as visitas desta página de forma anônima, com o Google Analytics.</p>
+<div class="rodape-legal" style="font-size: 13px; color: #6E6878; text-align: center; border-top: 1px solid #EEE8EC; padding-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<nav aria-label="Documentos" style="display: flex; flex-wrap: wrap; justify-content: center; column-gap: 20px"><a href="termos/" class="rodape-link">Termos de uso</a><a href="privacidade/" class="rodape-link">Política de privacidade</a></nav>
+<p><span class="preencher">[preencher: razão social]</span> · CNPJ <span class="preencher">[preencher: CNPJ]</span></p>
+<p>Página atualizada em <time datetime="2026-12-12">12/12/2026</time> · Como medimos as visitas está na <a href="privacidade/#site">Política de privacidade</a>.</p>
+</div>
 </footer>
 
 </div>
