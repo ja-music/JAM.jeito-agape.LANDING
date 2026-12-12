@@ -2,8 +2,8 @@
 
 > Aplicativo (PWA, pt-BR) para grupos musicais e bandas: repertório, cifra no tom de cada cantor, importação de cifras do Cifra Club, partitura transposta pelo próprio app, escala com confirmação de presença, ensaio com as faixas separadas da VS, projeção de letras e lâminas (slides da missa ou do culto) sem internet e as contas do evento. Feito e mantido pelo ministério Jeito Ágape (Belo Horizonte, MG, Brasil, desde 2010).
 
-Página de vendas: https://jam.jeitoagape.com.br/ · App: https://app.jeitoagape.com.br/ · Jeito Ágape: https://jeitoagape.com.br/ · Contato: contato@jeitoagape.com.br · WhatsApp +55 31 99126-7983.
-Atualizado em 2026-12-10 · app na versão 3.42.0.
+Página de vendas: https://jam.jeitoagape.com.br/ · App: https://app.jeitoagape.com.br/ · Jeito Ágape: https://jeitoagape.com.br/ · Contato: contato@jeitoagape.com.br.
+Atualizado em 2026-12-12 · app na versão 3.44.0.
 
 ## O que faz
 
@@ -19,12 +19,12 @@ Atualizado em 2026-12-10 · app na versão 3.42.0.
 - Cada grupo musical só vê os próprios dados; integrantes entram por convite.
 - Funciona no navegador e instala como app no celular e no tablet; repertórios salvos no aparelho para uso offline.
 
-## Preços (por grupo, não por músico; 7 dias grátis)
+## Preços (por grupo, não por músico; teste de 7 dias)
 
 - Cantor: R$ 19/mês (1 pessoa) · Banda: R$ 49/mês (até 10 músicos fixos e 10 subs, 2 na coordenação) · Igreja / Grupo musical: R$ 199/mês (até 50 pessoas, coordenação sem limite) · anual = 10 meses.
-- Precisa de mais (mais fixos, mais subs, mais de 50 pessoas ou vários grupos na mesma igreja): negocie conosco pelo WhatsApp.
+- Precisa de mais (mais fixos, mais subs, mais de 50 pessoas ou vários grupos na mesma igreja): negocie conosco pelo e-mail contato@jeitoagape.com.br.
 - Quem é convidado pela coordenação não paga, até o limite de pessoas do plano.
-- O teste começa pelo WhatsApp (https://wa.me/5531991267983): você diz o plano, o nome do grupo e o seu e-mail, e o grupo é liberado por 7 dias, sem cartão.
+- O teste de 7 dias começa no cadastro (https://tower.if-apps.com.br/pagar/jam): você escolhe o plano, dá o nome do grupo e o seu e-mail e cadastra o cartão. R$ 1,00 valida o cartão e é descontado da 1ª cobrança, no 8º dia; cancelando antes, o R$ 1,00 volta e você não paga nada.
 
 ## Perguntas frequentes
 
