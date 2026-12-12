@@ -13,10 +13,25 @@ Todo evento próprio passa pela função `medir()` no fim do `index.html`, que m
 | `ver_planos` | uma vez por página, quando os planos aparecem | — | Quantos viram os preços? Muita gente vê `#planos` e pouca clica: o problema está nos planos, não no topo. |
 | `ver_preco_anual` | a cada toque em "Anual" | — | O preço anual interessa? |
 | `abrir_pergunta` | ao abrir uma pergunta, uma vez por pergunta por página | `pergunta` = `sete-dias`, `cartao`, `convidado`, `parar-de-pagar`, `catolico-evangelico`, `cadastrar-musicas`, `sem-internet`, `dados-separados`, `quem-faz` | Quais são as dúvidas de quem está quase decidindo? A pergunta mais aberta pede uma resposta mais visível na página. |
-| `whatsapp_click` | toque num botão que abre o WhatsApp (evento-chave) | `cta_location` = `menu`, `hero`, `planos`, `comecar`, `rodape`; `plano` = `cantor`, `banda`, `igreja`, `negociar` (só nos planos) | Quem quer testar ou conversar, e a partir de qual botão? |
-| `signup_click` | toque num botão que leva ao cadastro do Tower (evento-chave; volta quando o cadastro reabrir) | os mesmos de `whatsapp_click` | Quantos foram para o cadastro? |
+| `signup_click` | toque num "Testar por 7 dias", que leva ao cadastro do Tower (evento-chave) | `cta_location` = `menu`, `hero`, `planos`, `comecar`, `rodape`; `plano` = `cantor`, `banda`, `igreja` (só nos planos); `link_url` sem a origem | Quantos foram para o cadastro, e a partir de qual botão? |
+| `whatsapp_click` | toque num botão que abre o WhatsApp (evento-chave) | os mesmos de `signup_click` | Desde 12/12/2026 nenhum botão vai ao WhatsApp (os contatos são por e-mail): o evento fica para não quebrar o Tower, que o importa. |
 
 Todo evento da tabela, menos o `page_view`, leva também **`landing_versao`** = `clara-2026-12`. Os eventos da página antiga não têm esse campo, então "antiga × clara" é "(sem versão)" × `clara-2026-12`. Um teste A/B futuro usa o mesmo campo, com outro valor.
+
+## A Meta e o Google Ads
+
+Ligados pelo `window.JAM_ANALYTICS` do `<head>`: `meta` (o id do pixel), `gads` (o `AW-…` da conta) e `gadsConversao` (o `send_to` da conversão "Ir para o cadastro", `AW-…/rótulo`). Vazios, nada carrega.
+
+| Onde | Evento | Quando sai |
+|---|---|---|
+| Pixel da Meta | `PageView` | ao abrir a página |
+| Pixel da Meta | `ViewContent` (`content_name: planos`) | junto com o `ver_planos` |
+| Pixel da Meta | `InitiateCheckout` (`content_name`: o plano ou "(sem plano)") | junto com o `signup_click` |
+| Google Ads | `conversion` (`send_to` = `gadsConversao`) | junto com o `signup_click` (JV-1 a do plano do Tower: o Google conta o clique em "Testar"; o teste e a venda por campanha ficam no `/campaigns` do Tower) |
+
+A personalização de anúncios do Google é negada antes de qualquer `config` ou `event` (`gtag('consent', 'default', { ad_personalization: 'denied' })`), e o `config` da conta leva `allow_ad_personalization_signals: false`. O teste iniciado e a primeira venda chegam à Meta pelo servidor do Tower (Conversions API), não por esta página.
+
+**A origem vai junto para o cadastro.** No clique num "Testar", o link ganha as `utm_*`, o `fbclid` e o `gclid` da URL com que a pessoa chegou, e o `fbp` (o cookie `_fbp` do pixel, que o Tower não consegue ler no domínio dele). O Tower guarda isso com o cadastro e põe o teste e a venda na campanha certa. Abrir o link em outra aba (botão do meio, menu do link, toque longo) também leva a origem. Quem volta depois sem a campanha na URL chega sem origem.
 
 ## Dois cuidados ao comparar com a página antiga
 
@@ -28,7 +43,7 @@ Todo evento da tabela, menos o `page_view`, leva também **`landing_versao`** = 
 - **Tower:** cartão Landing em `/funnel?product=jam`. Os eventos novos (`ver_secao`, `abrir_pergunta`) e a comparação por versão entram no cartão com o lote de GA4 da landing clara, no repo `control-tower`.
 - **GA4, agora:** Relatórios › Tempo real (os eventos dos últimos 30 minutos, com os parâmetros).
 - **GA4, por evento:** Relatórios › Engajamento › Eventos; clique no evento para ver os parâmetros.
-- **GA4, funil:** Explorar › Exploração de funil, com os passos `page_view` → `ver_secao` (`secao` = `planos`) → `whatsapp_click`, e o detalhamento por "Versão da landing".
+- **GA4, funil:** Explorar › Exploração de funil, com os passos `page_view` → `ver_secao` (`secao` = `planos`) → `signup_click`, e o detalhamento por "Versão da landing".
 - **Teste local:** em `localhost` a `medir()` manda `debug_mode`, e os eventos aparecem em Administrador › DebugView.
 
 Para usar `landing_versao`, `secao` e `pergunta` nos relatórios, cada um precisa de uma dimensão personalizada (Administrador › Definições personalizadas › Criar dimensão, escopo **Evento**): "Versão da landing", "Seção vista" e "Pergunta aberta". Sem elas, a API do GA4 recusa os relatórios do Tower que pedem esses campos.
@@ -39,4 +54,4 @@ Não tire conclusão com menos de **~100 visitas por versão**. Com 30 visitas, 
 
 ## Privacidade
 
-Sem SDK do Firebase, sem Google Signals, sem personalização de anúncios e nenhum dado pessoal em parâmetro: os parâmetros só levam chaves fixas da própria página. Como a tag ignora a configuração da página (o `allow_google_signals: false` do `<head>` não chega ao GA4), quem garante isso são as definições da propriedade: Administrador › Coleta e modificação de dados › Coleta de dados, com os indicadores do Google e a personalização de anúncios desligados. O rodapé avisa que as visitas são medidas de forma anônima.
+Sem SDK do Firebase, sem Google Signals, sem personalização de anúncios e nenhum dado pessoal em parâmetro: os parâmetros só levam chaves fixas da própria página. Como a tag ignora a configuração da página (o `allow_google_signals: false` do `<head>` não chega ao GA4), quem garante isso são as definições da propriedade: Administrador › Coleta e modificação de dados › Coleta de dados, com os indicadores do Google e a personalização de anúncios desligados. O pixel da Meta e a tag do Google Ads, quando ligados, estão descritos na Política de privacidade (`/privacidade/`, item 2 e 4).
