@@ -20,7 +20,7 @@ Todo evento da tabela, menos o `page_view`, leva também **`landing_versao`** = 
 
 ## A Meta e o Google Ads
 
-Ligados pelo `window.JAM_ANALYTICS` do `<head>`: `meta` (o id do pixel), `gads` (o `AW-…` da conta) e `gadsConversao` (o `send_to` da conversão "Ir para o cadastro", `AW-…/rótulo`). Vazios, nada carrega. Desde 12/12, o `meta` é o pixel **JA Manager** (`1022595710325132`), do portfólio "JA Manager" da Meta; o `gads` chega com o JV9 do Tower.
+Ligados pelo `window.JAM_ANALYTICS` do `<head>`: `meta` (o id do pixel), `gads` (o `AW-…` da conta) e `gadsConversao` (o `send_to` da conversão "Ir para o cadastro", `AW-…/rótulo`). Vazios, nada carrega. Desde 12/12, o `meta` é o pixel **JA Manager** (`1022595710325132`), do portfólio "JA Manager" da Meta; o `gads` é a conta **JA Manager** do Google Ads (`735-567-7800`, sob o MCC "IDC Studio"), e o `gadsConversao` a sua ação "Ir para o cadastro" (categoria "Iniciar finalização de compra", contagem "Uma", valor 0, conversões otimizadas desligadas), desde 12/12 pelo JV9 do Tower.
 
 | Onde | Evento | Quando sai |
 |---|---|---|
